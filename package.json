@@ -8,15 +8,7 @@
     "deploy": "echo 'Deployments are handled via GitHub Actions. Push to prod or dev branch to trigger a deployment.' && exit 1",
     "tail": "wrangler tail"
   },
-  "keywords": [
-    "cloudflare",
-    "static-site",
-    "template",
-    "cloudflare-workers",
-    "html",
-    "css",
-    "javascript"
-  ],
+  "keywords": [],
   "author": "Allergan Aesthetics, an AbbVie company",
   "dependencies": {
     "@cloudflare/kv-asset-handler": "^0.3.4"
