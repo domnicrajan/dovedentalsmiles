@@ -1,0 +1,30 @@
+{
+  "name": "dovedentalsmiles-site-dev",
+  "version": "1.0.0",
+  "description": "dovedentalsmiles site",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --local",
+    "deploy": "echo 'Deployments are handled via GitHub Actions. Push to prod or dev branch to trigger a deployment.' && exit 1",
+    "tail": "wrangler tail"
+  },
+  "keywords": [
+    "cloudflare",
+    "static-site",
+    "template",
+    "cloudflare-workers",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Allergan Aesthetics, an AbbVie company",
+  "dependencies": {
+    "@cloudflare/kv-asset-handler": "^0.3.4"
+  },
+  "devDependencies": {
+    "wrangler": "^4.68.1"
+  },
+  "engines": {
+    "node": ">=16.17.0"
+  }
+}

@@ -1,0 +1,48 @@
+name: Add Teams to Repo
+
+on:
+  workflow_dispatch:   # Manual trigger
+  repository_dispatch: # Can be triggered externally (e.g., by a GitHub App or script)
+
+jobs:
+  add-teams:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Add pdcoe-github-admins as admin
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.TEAMS_TO_REPOS }}
+          script: |
+            await github.rest.teams.addOrUpdateRepoPermissionsInOrg({
+              org: 'AA-PDCOE',
+              team_slug: 'pdcoe-github-admins',
+              owner: 'AA-PDCOE',
+              repo: context.repo.repo,
+              permission: 'admin'
+            })
+
+      - name: Add AbbVie PDCOE as write
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.TEAMS_TO_REPOS }}
+          script: |
+            await github.rest.teams.addOrUpdateRepoPermissionsInOrg({
+              org: 'AA-PDCOE',
+              team_slug: 'abbvie-pdcoe',
+              owner: 'AA-PDCOE',
+              repo: context.repo.repo,
+              permission: 'push'
+            })
+
+      - name: Add Sitebakery as write
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.TEAMS_TO_REPOS }}
+          script: |
+            await github.rest.teams.addOrUpdateRepoPermissionsInOrg({
+              org: 'AA-PDCOE',
+              team_slug: 'sitebakery',
+              owner: 'AA-PDCOE',
+              repo: context.repo.repo,
+              permission: 'push'
+            })
