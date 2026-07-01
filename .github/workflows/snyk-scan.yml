@@ -1,0 +1,16 @@
+name: Snyk Scan
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [prod, dev]
+  pull_request:
+    branches: [prod, dev]
+
+jobs:
+  Snyk-Scan:
+    uses: AA-PDCOE/SnykTemplates/.github/workflows/build-template.yaml@main
+    with:
+      applicationId: "REPLACE_WITH_APP_ID"
+    secrets:
+      SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}

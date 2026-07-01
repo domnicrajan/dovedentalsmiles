@@ -1,0 +1,37 @@
+# Cloudflare Workers Configuration
+# For cloudflare-worker-static-site
+
+name = "dovedentalsmiles-site-dev"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# Workers Sites configuration
+# This serves static assets from the public/ directory
+[site]
+bucket = "./public"
+
+# Production environment
+[env.prod]
+name = "prod-dovedentalsmiles-site-dev"
+# Add your production route/domain here
+# routes = [
+#   { pattern = "example.com/*", zone_name = "example.com" }
+# ]
+
+# Development environment
+[env.dev]
+name = "dev-dovedentalsmiles-site-dev"
+# Add your development route/domain here
+# routes = [
+#   { pattern = "dev.example.com/*", zone_name = "example.com" }
+# ]
+
+# Environment variables (non-sensitive values)
+[vars]
+ENVIRONMENT = "default"
+
+[env.prod.vars]
+ENVIRONMENT = "prod"
+
+[env.dev.vars]
+ENVIRONMENT = "dev"
