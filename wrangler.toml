@@ -1,5 +1,5 @@
 # Cloudflare Workers Configuration
-# For cloudflare-worker-static-site
+# For dovedentalsmiles
 
 name = "dovedentalsmiles-site-dev"
 main = "src/index.js"
